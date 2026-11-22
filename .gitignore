@@ -71,8 +71,5 @@ compile_commands.json
 *.userosscache
 *.sln.docstates
 
-# Personal development tools
-/tools/
-
 # Local patch files
 *.patch

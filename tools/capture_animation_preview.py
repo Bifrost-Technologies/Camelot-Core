@@ -1,0 +1,25 @@
+"""Render several sampled poses for visual checking without changing the level."""
+import unreal as ue
+levels=ue.get_editor_subsystem(ue.LevelEditorSubsystem)
+assert levels.load_level('/Game/DAoC/Maps/DAoCAnimationPreview')
+actors=ue.get_editor_subsystem(ue.EditorActorSubsystem)
+world=ue.get_editor_subsystem(ue.UnrealEditorSubsystem).get_editor_world()
+ue.DaocTerrainTexturesCommandlet.finish_asset_compilation()
+for actor in actors.get_all_level_actors():
+    if isinstance(actor,ue.SkeletalMeshActor):
+        component=actor.get_component_by_class(ue.SkeletalMeshComponent)
+        component.set_update_animation_in_editor(True)
+        ue.DaocAnimationsCommandlet.evaluate_preview_pose(component,0.35)
+    if isinstance(actor,ue.DirectionalLight):actor.light_component.set_editor_property('intensity',25.0)
+capture=actors.spawn_actor_from_class(ue.SceneCapture2D,ue.Vector(220,800,260),ue.Rotator(pitch=-14,yaw=-90,roll=0))
+component=capture.get_component_by_class(ue.SceneCaptureComponent2D)
+target=ue.RenderingLibrary.create_render_target2d(world,1200,720,ue.TextureRenderTargetFormat.RTF_RGBA8)
+component.set_editor_property('texture_target',target)
+component.set_editor_property('capture_source',ue.SceneCaptureSource.SCS_FINAL_COLOR_LDR)
+component.set_editor_property('fov_angle',62.0)
+component.set_editor_property('capture_every_frame',False)
+ue.DaocTerrainTexturesCommandlet.finish_asset_compilation()
+component.capture_scene()
+ue.DaocTerrainTexturesCommandlet.finish_asset_compilation()
+ue.RenderingLibrary.export_render_target(world,target,ue.Paths.project_saved_dir(),'DAoCAnimationPreview.png')
+ue.log('DAOC_ANIMATION_CAPTURE_COMPLETE')
