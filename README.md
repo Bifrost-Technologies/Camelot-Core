@@ -70,6 +70,12 @@ python tests/engine_configuration_tests.py
 
 Set `$EngineRoot` to your completed 5.8.3 installation, or set `CAMELOT_ENGINE_ROOT` for shared build/import/launcher helpers. Engine version and required files are checked before launch. `verify_camelot.ps1 -PrepareOnly` stages an isolated host without running Unreal; normal verification builds both Game and Editor targets. Python terrain tests require NumPy/Pillow. The standalone Unreal check verifies plugin identity, catalog availability, and the old-module redirect. Omitting `-SkipContentTests` adds socket/rendering integration requiring imported game assets in the verification host. Compilation and protocol checks do not establish cooked-content coverage or visual quality.
 
+## License and credits
+
+Camelot Core is released under the MIT License (see [LICENSE](LICENSE)). Created by Bifrost Titan (Nathan Martell).
+
+Thanks to the Dawn of Light project: its C# NIF reader, niflib.net (maintained by dol-leodagan), was a reference for the C++ version in [DAoC-Niflib](https://github.com/BifrostTitan/DAoC-Niflib). The submodules under `ThirdParty` keep their own licenses.
+
 ## References
 
 - [Capabilities and limits](CLIENT_STATUS.md)

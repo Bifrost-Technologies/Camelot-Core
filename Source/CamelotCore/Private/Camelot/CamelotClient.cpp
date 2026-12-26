@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
+// SPDX-License-Identifier: MIT
 #include "CamelotClient.h"
 #include <algorithm>
 #include <utility>

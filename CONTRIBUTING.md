@@ -19,7 +19,7 @@ All uses outside the two permitted categories fall outside this project's policy
 
 Retain author/contributor attribution and provenance. Credit your changes accurately without claiming authorship of the original core or other contributors' work. Rebranding does not remove these requirements.
 
-These are project usage and contribution rules. This document does not provide a software license or rights to third-party code, game assets, trademarks, or licensed content. No `LICENSE` file is currently included in this repository.
+These are project usage and contribution rules, not a license. The source code is licensed under the MIT License (see [LICENSE](LICENSE)). Neither provides rights to third-party code, game assets, trademarks, or licensed content.
 
 ## Contribution scope
 
